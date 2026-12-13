@@ -208,7 +208,7 @@
           <label class="check-row">
             <input type="checkbox" id="audio-check" onchange="scheduleQuote()" />
             <span class="check-label">Generate audio</span>
-            <span class="check-tag" id="audio-mult-tag">×1.1 cost</span>
+            <span class="check-tag" id="audio-mult-tag">quoted live</span>
           </label>
           <span class="hint">AI-generated background audio</span>
         </div>
@@ -356,7 +356,7 @@ async function fetchQuote() {
 
     if (resp.status === 402 && data.pricing) {
       const ratePerSec = data.pricing.retail_usd_per_second[resolution];
-      const liveAudioMult = data.pricing.audio_surcharge_multiplier || 1.1;
+      const liveAudioMult = data.pricing.audio_surcharge_multiplier ?? 1;
       document.getElementById('audio-mult-tag').textContent = '×' + liveAudioMult + ' cost';
       const audioMult = generateAudio ? liveAudioMult : 1;
       const fixed = data.pricing.fixed_fee_usd || 0;

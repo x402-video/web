@@ -434,11 +434,11 @@ ${R.map(r=>`<tr><td><code>${r[0]}</code></td><td><code>${r[1]}</code></td><td>${
 </script><script>document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const t=document.querySelector('textarea[aria-label=Prompt]');t.value=c.dataset.p;t.dispatchEvent(new Event('input'));document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));});</script><script>
 const FEAT_SLIDES=[
  {img:"/assets/art-seedance-std.png?v=20260807",mode:"text-to-video",fast:false},
- {img:"/assets/art-tree.png",mode:"image-to-video",fast:false},
- {img:"/assets/art-meadow.png",mode:"reference-to-video",fast:false},
+ {img:"/assets/art-tree.png",mode:"text-to-video",fast:false},
+ {img:"/assets/art-meadow.png",mode:"text-to-video",fast:false},
  {img:"/assets/art-seedance-fast.png?v=20260807",mode:"text-to-video",fast:true},
- {img:"/assets/art-sprout.png",mode:"image-to-video",fast:true},
- {img:"/assets/art-pasture.png",mode:"reference-to-video",fast:true}];
+ {img:"/assets/art-sprout.png",mode:"text-to-video",fast:true},
+ {img:"/assets/art-pasture.png",mode:"text-to-video",fast:true}];
 let fi=+(new URLSearchParams(location.search).get('feat')||0);const fm=document.getElementById('feat-media');
 fm.innerHTML=FEAT_SLIDES.map(s=>`<img class="feat-slide" src="${s.img}" alt="Seedance 2.0${s.fast?" Fast":""} ${s.mode} illustration">`).join('')+`<div class="feat-dots">${FEAT_SLIDES.map((s,i)=>`<button class="feat-dot" data-feat="${i}" aria-label="Show slide ${i+1}"></button>`).join('')}</div>`;
 function rf(){const s=FEAT_SLIDES[fi];fm.querySelectorAll('.feat-slide').forEach((e,i)=>e.classList.toggle('on',i===fi));fm.querySelectorAll('.feat-dot').forEach((e,i)=>e.classList.toggle('on',i===fi));

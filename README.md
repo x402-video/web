@@ -7,7 +7,7 @@ No accounts, no API keys: `HTTP 402 → pay → generate`.
 **New buyer? Start here → [GETTING-STARTED.md](GETTING-STARTED.md)** — zero to
 first video in 5 minutes (create a spending wallet, fund USDC on Base, pay per call).
 
-This is a single static page, no build step:
+This is a static storefront with public model pages and Studio, no build step:
 
 - `index.html` — fetches the live SKU table from the gateway's `GET /` and live stats from
   `GET /status`. Falls back to reference prices when the gateway is unreachable.
@@ -25,8 +25,17 @@ open "http://localhost:8080/?api=http://localhost:3000"
 
 ## Deploy
 
-Any static host (GitHub Pages / Cloudflare Pages / Railway). Canonical domain: `x402video.com`,
-gateway at `api.x402video.com`.
+Production uses Cloudflare Workers static assets (`x402video-web`). Railway is stopped.
+Canonical domain: `x402video.com`; gateway: `api.x402video.com`.
+The Dockerfile COPY list defines the shipped pages; `image/` is deliberately unshipped.
+See [maintenance audit and release handoff](docs/maintenance-audit.md).
+
+## Maintenance checks
+
+```bash
+node scripts/gen-pricing.mjs --check
+node scripts/check-site.mjs
+```
 
 ## Content policy
 
