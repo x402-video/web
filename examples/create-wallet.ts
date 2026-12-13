@@ -21,7 +21,7 @@ Your x402 spending wallet:
 
 1. Save the private key somewhere safe (env var / secret manager).
    Anyone with this key can spend the wallet's balance.
-2. Send USDC on the Base network to the address above ($1 buys ~2 videos).
+2. Send USDC on the Base network to the address above (check the live quote for the amount needed).
    ⚠ Base network, not Ethereum mainnet. No ETH needed.
 3. Buy your first video:
 

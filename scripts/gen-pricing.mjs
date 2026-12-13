@@ -83,6 +83,8 @@ const range = (lo, hi) => `$${usd(lo)}${DASH}$${usd(hi)}`;
 function homeRules(c) {
   // Cards + list prices are filled live from GET / via JS. Only static anchors remain.
   return [
+    rule("featured-static", /(id="feat-price">\$)\d+(?:\.\d+)?/, (_m, a) => a + usd(c.std.price)),
+    rule("raw-quote", /("maxAmountRequired": ")\d+/, (_m, a) => a + Math.round(c.std.price * 1e6)),
     rule("jsonld-low", /("lowPrice": )\d+(?:\.\d+)?/, (_m, a) => a + usd(c.min)),
     rule("jsonld-high", /("highPrice": )\d+(?:\.\d+)?/, (_m, a) => a + usd(c.max)),
     rule("badge-en", /(from \$)\d+(?:\.\d+)?(\/call · USDC on Base · no signup)/g, (_m, a, b) => a + usd(c.min) + b, 2),
@@ -175,6 +177,11 @@ function llmsRules(c) {
 
 const FILES = {
   "index.html": homeRules,
+  "studio/index.html": (c) => [
+    rule("featured-static", /(id="feat-price">\$)\d+(?:\.\d+)?/, (_m, a) => a + usd(c.std.price)),
+    rule("featured-fast", /(s.fast\?'\$)\d+(?:\.\d+)?/, (_m, a) => a + usd(c.fast.price)),
+    rule("featured-standard", /(s.fast\?'\$\d+(?:\.\d+)?':'\$)\d+(?:\.\d+)?/, (_m, a) => a + usd(c.std.price)),
+  ],
   "seedance/index.html": seedanceRules,
   "use-cases/index.html": useCasesRules,
   "what-is-x402/index.html": whatIsRules,
